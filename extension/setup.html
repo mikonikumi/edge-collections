@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>集锦 · 数据文件夹</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="setup.js"></script>
+</head>
+<body class="setup">
+  <main>
+    <h1>选择数据文件夹</h1>
+    <p>请选择一个位于 D、E 等非 C 盘的专用文件夹。集锦和图片会直接保存在这个文件夹。</p>
+    <p class="secondary">浏览器只能显示文件夹名称；请在系统选择器中确认盘符。已有的其他文件会保留。</p>
+    <p id="directory-name">尚未连接文件夹</p>
+    <div class="actions">
+      <button id="choose" type="button" class="accent">选择数据文件夹</button>
+      <button id="reconnect" type="button" disabled>重新授权</button>
+      <button id="initialize" type="button" hidden>建立集锦文件</button>
+      <button id="refresh" type="button">刷新状态</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="secondary">提示：Edge 弹出权限确认时如提供持久访问选项，允许后可减少重启后的重复授权。文件夹不可用或保存失败时，请重新连接；内容不会改存到浏览器中。</p>
+    <a href="collection.html">打开集锦</a>
+  </main>
+</body>
+</html>

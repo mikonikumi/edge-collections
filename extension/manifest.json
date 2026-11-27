@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "集锦",
+  "version": "0.1.0",
+  "description": "收集网页、图片、摘录和笔记，直接保存在自己选择的数据文件夹。",
+  "permissions": ["sidePanel", "contextMenus", "scripting", "clipboardWrite"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["drag-source.js"], "run_at": "document_idle" }],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+Y" }, "description": "打开集锦" }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "集锦",
+    "default_popup": "collection.html?popup=1"
+  },
+  "side_panel": {
+    "default_path": "collection.html?panel=1"
+  },
+  "options_ui": {
+    "page": "setup.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}
